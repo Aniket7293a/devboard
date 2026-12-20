@@ -8,9 +8,24 @@ on:
 
 jobs:
   code-lint:
-    
+    runs-on: ubuntu-latest
+    steps:
+    - name: checkout code
+      uses: actions/checkout@v7
   
-  frontend:
+    - name: login to docker hub 
+      uses: docker/login-action@v4
+      with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }} 
+            
+    - name: Build and push
+      uses: docker/build-push-action@v7
+      with:
+          push: true
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/career_track-frontend:v-1.0
+
+  # frontend:
   
   
-  backend:
+  # backend:
