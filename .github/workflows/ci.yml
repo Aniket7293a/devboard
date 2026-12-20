@@ -47,7 +47,6 @@ jobs:
           tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
   
   backend:
-    needs: frontend
     runs-on: ubuntu-latest
     steps:
     - name: checkout code
@@ -58,19 +57,13 @@ jobs:
       with:
           go-version: '1.23'
           go-version-file: 'go.mod'
-          cache-dependency-path: 'go.sum'
-    
-    # - name: Install npm packages
-    #   working-directory: ./frontend
-    #   run: npm install
-
-    # - name: Run linter
-    #   working-directory: ./frontend
-    #   run: npm run lint
-
-    # - name: Run test 
-    #   working-directory: ./frontend
-    #   run: npm run test 
+          check-latest: false
+          cache-dependency-path: go.sum
+     
+    - name: Run golangci-lint
+      uses: golangci/golangci-lint-action@v9
+      with:
+          version: v2.13
 
     - name: login to docker hub 
       uses: docker/login-action@v4
