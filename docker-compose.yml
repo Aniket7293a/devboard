@@ -31,7 +31,7 @@ services:
   backend:
     # build = local; image = the tag CI pushes and CD pulls (IMAGE_TAG, else latest).
     build: ./backend
-    image: ${FRONTEND_IMG}
+    image: "${FRONTEND_IMG}"
     environment:
       PORT: "${BACKEND_PORT}"
       # Built from the Postgres vars above so the credentials live in one place.
@@ -44,7 +44,7 @@ services:
 
   frontend:
     build: ./frontend
-    image: ${BACKEND_IMG}
+    image: "${BACKEND_IMG}"
     depends_on:
       - backend
     ports:
