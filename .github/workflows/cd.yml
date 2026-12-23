@@ -1,16 +1,14 @@
 name: CD
 
 on:
-  workflow_run:
-    workflows: ["CI"] # Must match the `name:` field of the first workflow
-    types:
-        - completed
-    branches: [advanced] 
+  workflow_call:
+
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    # Recommended: Only run if the previous workflow actually succeeded
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    runs-on: self-hosted
     steps:
-      - name: Run after first workflow
-        run: echo "First workflow succeeded!"
+      - name: code checkout
+        run: actions/checkout@v7
+
+      
