@@ -9,8 +9,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
-    if: ${{ github.event.workflows_run.conculsion == "success" }}
+    # Recommended: Only run if the previous workflow actually succeeded
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
-      - name: Conformation
-        run: echo "previous workflow finished"
+      - name: Run after first workflow
+        run: echo "First workflow succeeded!"
